@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wait so what are you working on? - .Json</title>
+
+    <style>
+        :root {
+            --background: #ffffff;
+            --bar-color: #a545a5;
+            --bar-text: #ffffff;
+            --title-color: #ef5a5a;
+            --text-color: #111111;
+            --max-width: 900px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: var(--background);
+            color: var(--text-color);
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            width: 100%;
+            min-height: 75px;
+            background: var(--bar-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav {
+            width: 92%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--bar-text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .links a {
+            color: var(--bar-text);
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .links a:hover {
+            opacity: 0.8;
+            border-bottom-color: var(--bar-text);
+        }
+
+        .article {
+            width: 92%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 70px 0 120px;
+        }
+
+        .article > h1 {
+            margin: 0 0 15px;
+            color: var(--title-color);
+            font-size: 42px;
+            line-height: 1.2;
+        }
+
+        .date {
+            margin: 0 0 40px;
+            font-weight: bold;
+            opacity: 0.75;
+        }
+
+        .hero {
+            display: block;
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            margin: 0 0 45px;
+            background: #eeeeee;
+        }
+
+        article {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        article p {
+            margin: 0 0 25px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        article h1, article h2 {
+            margin: 55px 0 20px;
+            color: var(--title-color);
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        article img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 30px 0;
+        }
+
+        article audio {
+            display: block;
+            width: 100%;
+            max-width: 800px;
+            margin: 25px 0 35px;
+        }
+
+        article a { color: var(--title-color); }
+
+        .audio-note {
+            font-size: 14px;
+            opacity: 0.75;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 50px;
+            color: var(--title-color);
+            text-decoration: underline;
+            font-size: 15px;
+        }
+
+        .back:hover { opacity: 0.7; }
+
+        @media (max-width: 750px) {
+            .topbar { padding: 20px 0; }
+            .nav { flex-direction: column; gap: 15px; }
+            .links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+            .article { padding-top: 45px; }
+            .article > h1 { font-size: 34px; }
+            article h1, article h2 { font-size: 26px; }
+            article, article p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav">
+            <a href="index.html" class="logo">.Json</a>
+            <nav class="links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+                <a href="games.html">Games</a>
+                <a href="Presentation.html">Presentations</a>
+                <a href="Drawing.html">Drawings</a>
+                <a href="https://charlieclip.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="article">
+        <h1>wait so what are you working on?</h1>
+
+        <p class="date">12/5/2026</p>
+
+        <img class="hero" src="images/post24.png" alt="Post 24 main image">
+
+        <article>
+
+
+<p>
+
+
+
+<p>
+You might be wondering what I've actually been working on recently. Well, considering I haven't really told you guys anything since October (cof cof), I figured it was about time for an update!
+<p>
+I've got a few projects going on at the moment, and surprisingly, they're all pretty different from one another. Some are getting a LOT of attention, some are still being figured out, and one is barely moving at all.
+<p>
+So, after keeping you all in the dark for a little while, let's go through what I've been up to!
+<p>
+  <h1>THE LEGEND OF ZELDA: SKYBOUND</h1>
+
+<p>
+Let's start with the biggest project currently in development!
+<p>
+<strong>The Legend of Zelda: Skybound</strong> is an original Zelda fangame that takes inspiration from titles like Skyward Sword and The Wind Waker, while trying to create its own identity and adventure.
+<p>
+As the name might suggest, the game takes place almost entirely in the sky. Rather than exploring one massive overworld, you'll be travelling between floating islands, discovering new locations, exploring dungeons, and uncovering what's happening to the world above the clouds.
+<p>
+The story follows a young Link, who gets pulled into an adventure involving a mysterious threat to the sky islands. Ganon is once again the main antagonist, but this time, his plans involve bringing the islands crashing down so he can take control of what's left.
+<p>
+Gameplay-wise, I'm aiming for that Skyward sword feel.
+<p>
+There are currently several major areas planned, each with their own themes, challenges, and items to discover. I'm also working on the characters, dialogue, environments, and pretty much everything else that goes into making a Zelda game.
+<p>
+It's definitely one of my more ambitious projects, but I'm really excited to see where it goes!
+<p>
+ALSO!
+<p>
+Skybound actually has a teaser video showing off the intro!
+<p>
+If you missed it in the previous blog post, or just want to watch it again, here it is:
+<p>
+<video
+    src="TLOZSteaser.mp4"
+    controls
+    style="width: 100%; max-width: 800px; height: auto; display: block; margin: 25px auto;"
+>
+    Your browser does not support MP4 video.
+</video>
+<p>
+
+  <h1>PIXEL 64</h1>
+  <p>
+Now let's move on to something a little different.
+<p>
+<strong>Pixel 64 </strong> is a 3D platformer starring a TV-headed robot named PIXEL.
+<p>
+The premise is pretty simple: PIXEL is sent 10,000 years into the future to retrieve a diamond worth approximately $100 billion.
+<p>
+Unfortunately, the future isn't exactly what anyone expected. Natural life has practically disappeared, and the world has become this strange, artificial environment filled with blocky landscapes, platforms, and all sorts of obstacles.
+<p>
+The game is planned to have 10 main levels, starting with some easier introductory stages before gradually becoming more challenging. By the time you reach the finale, things get considerably more interesting.
+<p>
+There are also a bunch of movement mechanics to play around with, including running, diving, climbing, and other platforming abilities.
+<p>
+One of the things I've been spending time on recently is PIXEL himself!
+<p>
+I've been working on his character model, trying to get the design right and make him fit the game's overall aesthetic.
+<p>
+And, because I figured it'd be interesting to show the process, I recorded a timelapse of building him!
+<p>
+So, if you're interested in seeing how he came together, here's the video:
+<p>
+       <div class="video-container">
+            <iframe
+                src="https://vimeo.com/1252937246?share=copy&fl=sv&fe=ci"
+                title="Building Pixel"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+<p>
+There's still quite a bit to do with this project, but it's been fun working on something that isn't a Zelda game for once.
+<p>
+ 
+  <h1>COLDFRONT</h1>
+...And then there's Coldfront.
+<p>
+Yeah.
+<p>
+Coldfront is still a thing! It's just not getting much attention right now.
+<p>
+Development is <strong> BARELY </strong> happening at the moment, especially compared to Skybound and Pixel 64.
+<p>
+It's not cancelled or anything, but I don't have a whole lot to show or talk about right now. Most of my attention is going towards the other two projects, so Coldfront is taking a bit of a backseat.
+<p>
+BUT! I do have this photo of Eli looking absolutely devastated over his game not getting worked on.
+<p>
+                <img src="images/Screenshot 2026-12-01 184100.png" alt="NOOOOOOO">
+<p>
+Hopefully, I'll have something more interesting to share about Coldfront in the future. Until then, Eli will just have to wait.
+<p>
+  <h1>SO, WHAT'S NEXT?</h1>
+
+
+<p>
+And that's pretty much what I've been working on!
+<p>
+We've got:
+<p>
+- Skybound: A whole Zelda-inspired adventure taking place across the skies.
+  <p>
+- Pixel 64: A 3D platformer about a TV-headed robot and a ridiculously expensive diamond.
+    <p>
+- Coldfront: Technically in development. Technically.
+<p>
+Each project is at a different stage, and there's still a LOT of work ahead of me.
+<p>
+I'll keep sharing updates, videos, screenshots, and other development stuff as things progress.
+<p>
+Thanks for reading, and I'll see you in the next blog post!
+<p>
+see ya
+  <p>
+
+
+
+
+        </article>
+
+        <a class="back" href="blog.html">&#8592; Back to Blog</a>
+    </main>
+</body>
+</html>
