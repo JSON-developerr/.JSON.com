@@ -194,6 +194,62 @@
         }
 
 
+        /* VIDEOS BOOKMARK (right side of screen) */
+
+        .videos-bookmark {
+
+            position: fixed;
+
+            top: 50%;
+
+            right: 0;
+
+            transform:
+                translateY(-50%);
+
+            z-index: 200;
+
+            display: block;
+
+            padding:
+                14px 26px;
+
+            background-color:
+                #c9a2cf;
+
+            border:
+                4px solid var(--bar-color);
+
+            border-right: none;
+
+            border-radius:
+                6px 0 0 6px;
+
+            color:
+                #8a2b8a;
+
+            font-size: 34px;
+
+            font-weight: bold;
+
+            line-height: 1.2;
+
+            text-decoration: none;
+
+            white-space: nowrap;
+
+            transition:
+                background-color 0.15s;
+        }
+
+
+        .videos-bookmark:hover {
+
+            background-color:
+                #b98bc0;
+        }
+
+
         /* DRAWINGS */
 
         .about-image {
@@ -263,7 +319,16 @@
             }
 
 
-            /* Make drawings fit the phone screen */
+            .videos-bookmark {
+
+                padding:
+                    8px 14px;
+
+                font-size: 18px;
+            }
+
+
+
 
             .about-image {
 
@@ -358,6 +423,14 @@
     </header>
 
 
+    <a
+        class="videos-bookmark"
+        href="https://json-developerr.github.io/.JSON.com/videos.html"
+    >
+        Videos -&gt;
+    </a>
+
+
     <main class="page-main">
 
         <p>
@@ -391,11 +464,6 @@
             >
 Just Started playing Nine Sols, I am LOVING the game so far!
         </div>    
-                        <div class="about-image">
-
-            <img
-
-        
          <div class="about-image">
 
             <img
