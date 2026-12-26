@@ -239,7 +239,16 @@
             white-space: nowrap;
 
             transition:
+                transform 0.35s ease,
                 background-color 0.15s;
+        }
+
+
+        .videos-bookmark.peek {
+
+            transform:
+                translateY(-50%)
+                translateX(calc(100% - 66px));
         }
 
 
@@ -328,7 +337,15 @@
             }
 
 
+            .videos-bookmark.peek {
 
+                transform:
+                    translateY(-50%)
+                    translateX(calc(100% - 34px));
+            }
+
+
+            /* Make drawings fit the phone screen */
 
             .about-image {
 
@@ -662,6 +679,58 @@ A flower with vines set against a red-and-blue corrupted background typically sy
 
 
     </main>
+
+
+    <script>
+
+        (function () {
+
+            var bookmark =
+                document.querySelector(".videos-bookmark");
+
+            var revealed = false;
+
+            function update() {
+
+                var scrolled =
+                    window.scrollY > 40;
+
+                if (!scrolled) {
+                    revealed = false;
+                }
+
+                bookmark.classList.toggle(
+                    "peek",
+                    scrolled && !revealed
+                );
+            }
+
+            window.addEventListener(
+                "scroll",
+                update,
+                { passive: true }
+            );
+
+            bookmark.addEventListener(
+                "click",
+                function (event) {
+
+                    if (
+                        bookmark.classList.contains("peek")
+                    ) {
+                        event.preventDefault();
+
+                        revealed = true;
+
+                        update();
+                    }
+                }
+            );
+
+            update();
+        })();
+
+    </script>
 
 
 </body>
