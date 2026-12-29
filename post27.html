@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote on Pixel 64 Demo Thingy - .Json</title>
+
+    <style>
+        :root {
+            --background: #ffffff;
+            --bar-color: #a545a5;
+            --bar-text: #ffffff;
+            --title-color: #ef5a5a;
+            --text-color: #111111;
+            --max-width: 900px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: var(--background);
+            color: var(--text-color);
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            width: 100%;
+            min-height: 75px;
+            background: var(--bar-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav {
+            width: 92%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--bar-text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .links a {
+            color: var(--bar-text);
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .links a:hover {
+            opacity: 0.8;
+            border-bottom-color: var(--bar-text);
+        }
+
+        .article {
+            width: 92%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 70px 0 120px;
+        }
+
+        .article > h1 {
+            margin: 0 0 15px;
+            color: var(--title-color);
+            font-size: 42px;
+            line-height: 1.2;
+        }
+
+        .date {
+            margin: 0 0 40px;
+            font-weight: bold;
+            opacity: 0.75;
+        }
+
+        .hero {
+            display: block;
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            margin: 0 0 45px;
+            background: #eeeeee;
+        }
+
+        article {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        article p {
+            margin: 0 0 25px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        article h1, article h2 {
+            margin: 55px 0 20px;
+            color: var(--title-color);
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        article img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 30px 0;
+        }
+
+        article audio {
+            display: block;
+            width: 100%;
+            max-width: 800px;
+            margin: 25px 0 35px;
+        }
+
+        article a { color: var(--title-color); }
+
+        .audio-note {
+            font-size: 14px;
+            opacity: 0.75;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 50px;
+            color: var(--title-color);
+            text-decoration: underline;
+            font-size: 15px;
+        }
+
+        .back:hover { opacity: 0.7; }
+
+        .poll {
+            margin: 0 0 25px;
+        }
+
+        .poll-topic { margin-top: 0; }
+
+        .poll-btn {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 0 12px;
+            padding: 14px 20px;
+            background: var(--bar-color);
+            color: var(--bar-text);
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .poll-btn:hover:enabled { opacity: 0.85; }
+
+        .poll-btn:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .poll-btn.chosen,
+        .poll-btn.chosen:disabled { opacity: 1; }
+
+        .poll-results {
+            max-width: 520px;
+            margin-top: 22px;
+        }
+
+        .poll-result { margin-bottom: 14px; }
+
+        .poll-result-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 5px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .poll-bar {
+            height: 14px;
+            background: #eeeeee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .poll-bar-fill {
+            height: 100%;
+            width: 0;
+            background: var(--bar-color);
+            transition: width 0.4s ease;
+        }
+
+        .poll-note {
+            margin: 12px 0 0;
+            font-size: 14px;
+            opacity: 0.75;
+        }
+
+        @media (max-width: 750px) {
+            .topbar { padding: 20px 0; }
+            .nav { flex-direction: column; gap: 15px; }
+            .links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+            .article { padding-top: 45px; }
+            .article > h1 { font-size: 34px; }
+            article h1, article h2 { font-size: 26px; }
+            article, article p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav">
+            <a href="index.html" class="logo">.Json</a>
+            <nav class="links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+                <a href="games.html">Games</a>
+                <a href="Presentation.html">Presentations</a>
+                <a href="Drawing.html">Drawings</a>
+                <a href="https://charlieclip.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="article">
+        <h1>Vote on Pixel 64 Demo Thingy</h1>
+
+        <p class="date">12/29/2026</p>
+
+        <img class="hero" src="images/post27.png" alt="Post 27 main image">
+
+        <article>
+
+            <div class="poll" id="poll"></div>
+            <div class="poll-results" id="poll-results" hidden></div>
+            <p class="poll-note" id="poll-note" hidden></p>
+
+            <script>
+                const POLL = {
+                    id: 'pixel64demo2027',   
+                    topic: 'Should Pixel 64 get a 2027 Demo?',
+                    choices: [
+                        { label: 'A. Yes', key: 'yes' },
+                        { label: 'B. No',  key: 'no'  }
+                    ]
+                };
+
+                async function api(key, hit) {
+                    const r = await fetch(`https://abacus.jasoncameron.dev/${hit ? 'hit' : 'get'}/${POLL.id}/${key}`);
+                    if (r.ok) return (await r.json()).value;
+                    if (r.status === 404 && !hit) return 0;   // nobody picked this one yet
+                    throw new Error('counter API ' + r.status);
+                }
+
+                (function initPoll() {
+                    const box = document.getElementById('poll');
+                    const results = document.getElementById('poll-results');
+                    const note = document.getElementById('poll-note');
+                    const VOTE_KEY = 'poll:' + POLL.id;
+
+                    const topic = document.createElement('h2');
+                    topic.className = 'poll-topic';
+                    topic.textContent = POLL.topic;
+                    box.appendChild(topic);
+
+                    const buttons = POLL.choices.map((c, i) => {
+                        const b = document.createElement('button');
+                        b.className = 'poll-btn';
+                        b.textContent = c.label;
+                        b.onclick = () => vote(i);
+                        box.appendChild(b);
+                        return b;
+                    });
+
+                    const lock = (on) => buttons.forEach(b => (b.disabled = on));
+
+                    async function showResults() {
+                        lock(true);
+                        let counts;
+                        try {
+                            counts = await Promise.all(POLL.choices.map(c => api(c.key, false)));
+                        } catch {
+                            results.textContent = 'Could not load the results (network error).';
+                            results.hidden = false;
+                            return;
+                        }
+                        const total = counts.reduce((s, n) => s + n, 0);
+                        results.innerHTML = POLL.choices.map((c, i) => {
+                            const pct = total ? Math.round(counts[i] / total * 100) : 0;
+                            return `<div class="poll-result">
+                                <div class="poll-result-label"><span>${c.label}</span><span>${counts[i]} clicks (${pct}%)</span></div>
+                                <div class="poll-bar"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
+                            </div>`;
+                        }).join('');
+                        results.hidden = false;
+                    }
+
+                    async function vote(i) {
+                        lock(true);
+                        buttons[i].classList.add('chosen');
+                        try {
+                            await api(POLL.choices[i].key, true);
+                            localStorage.setItem(VOTE_KEY, POLL.choices[i].key);
+                            note.textContent = 'Thanks for voting!';
+                        } catch {
+                            buttons[i].classList.remove('chosen');
+                            lock(false);
+                            note.textContent = 'Vote failed to send — check your connection and try again.';
+                            note.hidden = false;
+                            return;
+                        }
+                        note.hidden = false;
+                        showResults();
+                    }
+
+                    const voted = localStorage.getItem(VOTE_KEY);
+                    if (voted !== null) {
+                        const idx = POLL.choices.findIndex(c => c.key === voted);
+                        if (idx >= 0) buttons[idx].classList.add('chosen');
+                        note.textContent = 'You already voted on this device — here are the results.';
+                        note.hidden = false;
+                        showResults();
+                    }
+                })();
+            </script>
+
+        </article>
+
+        <a class="back" href="blog.html">&#8592; Back to Blog</a>
+    </main>
+</body>
+</html>
