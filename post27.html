@@ -260,11 +260,12 @@
 
             <script>
                 const POLL = {
-                    id: 'pixel64demo2027',   
+                    id: 'pixel64-2027-demo',   // counter namespace — must be unique per poll
                     topic: 'Should Pixel 64 get a 2027 Demo?',
                     choices: [
-                        { label: 'A. Yes', key: 'yes' },
-                        { label: 'B. No',  key: 'no'  }
+                        // keys must be 3-64 chars — the counter API rejects shorter ones
+                        { label: 'A. Yes', key: 'option-a' },
+                        { label: 'B. No',  key: 'option-b' }
                     ]
                 };
 
@@ -302,8 +303,9 @@
                         let counts;
                         try {
                             counts = await Promise.all(POLL.choices.map(c => api(c.key, false)));
-                        } catch {
-                            results.textContent = 'Could not load the results (network error).';
+                        } catch (err) {
+                            console.error('Poll results failed to load:', err);
+                            results.textContent = 'Could not load the results — reload the page in a moment.';
                             results.hidden = false;
                             return;
                         }
@@ -325,7 +327,8 @@
                             await api(POLL.choices[i].key, true);
                             localStorage.setItem(VOTE_KEY, POLL.choices[i].key);
                             note.textContent = 'Thanks for voting!';
-                        } catch {
+                        } catch (err) {
+                            console.error('Poll vote failed to send:', err);
                             buttons[i].classList.remove('chosen');
                             lock(false);
                             note.textContent = 'Vote failed to send — check your connection and try again.';
